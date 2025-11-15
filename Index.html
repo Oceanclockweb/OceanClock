@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Time Machine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #1f2937;
+            cursor: pointer;
+            margin-top: -8px;
+        }
+        
+        input[type="range"]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #d1d5db;
+            border-radius: 2px;
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #1f2937;
+            cursor: pointer;
+            border: none;
+        }
+        
+        input[type="range"]::-moz-range-track {
+            width: 100%;
+            height: 4px;
+            background: #d1d5db;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 text-gray-800 p-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2 text-xl font-light cursor-pointer" onclick="showPage('home')">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path>
+                </svg>
+                <span>Ocean Time Machine</span>
+            </div>
+            <div class="flex gap-8">
+                <button onclick="showPage('home')" class="nav-link text-sm tracking-wide hover:text-blue-600 transition-colors text-gray-600">Home</button>
+                <button onclick="showPage('timemachine')" class="nav-link text-sm tracking-wide hover:text-blue-600 transition-colors text-gray-600">Time Machine</button>
+                <button onclick="showPage('impact')" class="nav-link text-sm tracking-wide hover:text-blue-600 transition-colors text-gray-600">Impact</button>
+                <button onclick="showPage('action')" class="nav-link text-sm tracking-wide hover:text-blue-600 transition-colors text-gray-600">Take Action</button>
+                <button onclick="showPage('about')" class="nav-link text-sm tracking-wide hover:text-blue-600 transition-colors text-gray-600">About</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page">
+        <div class="min-h-screen bg-white">
+            <div class="container mx-auto px-4 py-32 max-w-4xl">
+                <div class="text-center mb-24">
+                    <h1 class="text-7xl font-light text-gray-900 mb-8 tracking-tight">
+                        Ocean Time Machine
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-16 font-light leading-relaxed">
+                        Journey through time. Witness the transformation of our oceans<br>from 1950 to 2040.
+                    </p>
+                    <button onclick="showPage('timemachine')" class="bg-blue-600 text-white px-10 py-4 text-sm tracking-wide hover:bg-blue-700 transition-colors">
+                        EXPLORE
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-16 text-center py-16 border-t border-gray-200">
+                    <div>
+                        <div class="text-4xl font-light text-gray-900 mb-2">8-12M</div>
+                        <p class="text-sm text-gray-600 tracking-wide">TONS ANNUALLY</p>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-light text-gray-900 mb-2">3x</div>
+                        <p class="text-sm text-gray-600 tracking-wide">BY 2040</p>
+                    </div>
+                    <div>
+                        <div class="text-4xl font-light text-gray-900 mb-2">75-199M</div>
+                        <p class="text-sm text-gray-600 tracking-wide">TONS IN OCEAN</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Time Machine Page -->
+    <div id="timemachine" class="page hidden">
+        <div class="min-h-screen bg-white py-20">
+            <div class="container mx-auto px-4 max-w-6xl">
+                <h1 class="text-5xl font-light text-gray-900 text-center mb-20 tracking-tight">
+                    Time Machine
+                </h1>
+                
+                <div class="mb-16">
+                    <div class="flex justify-between items-center mb-12">
+                        <span id="yearDisplay" class="text-6xl font-light text-gray-900">2024</span>
+                        <div class="flex gap-3">
+                            <button id="currentBtn" onclick="setScenario('current')" class="px-8 py-3 text-sm tracking-wide transition-all bg-gray-900 text-white">
+                                CURRENT PATH
+                            </button>
+                            <button id="actionBtn" onclick="setScenario('action')" class="px-8 py-3 text-sm tracking-wide transition-all bg-white text-gray-600 border border-gray-300 hover:border-gray-400">
+                                IF WE ACT
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <input type="range" min="1950" max="2040" value="2024" id="yearSlider" class="w-full h-1 bg-gray-300 cursor-pointer" oninput="updateYear(this.value)">
+                    <div class="flex justify-between text-xs text-gray-500 mt-3 tracking-wider">
+                        <span>1950</span>
+                        <span>2024</span>
+                        <span>2040</span>
+                    </div>
+                </div>
+
+                <!-- World Map Visualization -->
+                <div class="relative bg-blue-50 border border-gray-200 h-[500px] mb-8 overflow-hidden" id="mapContainer">
+                    <!-- Map will be rendered here by JavaScript -->
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-4 gap-8 text-center">
+                    <div class="py-8 border-t border-gray-200">
+                        <div id="plasticAmount" class="text-4xl font-light text-gray-900 mb-2">200M</div>
+                        <p class="text-xs text-gray-600 tracking-wider">TONS OF PLASTIC</p>
+                    </div>
+                    <div class="py-8 border-t border-gray-200">
+                        <div id="concentration" class="text-4xl font-light text-gray-900 mb-2">82%</div>
+                        <p class="text-xs text-gray-600 tracking-wider">AVG CONCENTRATION</p>
+                    </div>
+                    <div class="py-8 border-t border-gray-200">
+                        <div id="criticalZones" class="text-4xl font-light text-gray-900 mb-2">4</div>
+                        <p class="text-xs text-gray-600 tracking-wider">CRITICAL ZONES</p>
+                    </div>
+                    <div class="py-8 border-t border-gray-200">
+                        <div id="affectedCountries" class="text-4xl font-light text-gray-900 mb-2">148</div>
+                        <p class="text-xs text-gray-600 tracking-wider">AFFECTED COUNTRIES</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Impact Page -->
+    <div id="impact" class="page hidden">
+        <div class="min-h-screen bg-white py-20">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <h1 class="text-5xl font-light text-gray-900 text-center mb-20 tracking-tight">Impact</h1>
+                
+                <div class="grid md:grid-cols-2 gap-20 mb-24">
+                    <div>
+                        <h2 class="text-2xl font-light text-gray-900 mb-8 tracking-tight">The Crisis</h2>
+                        <div class="space-y-6 text-gray-600 leading-relaxed">
+                            <p>8-12 million tons of plastic enter oceans annually</p>
+                            <p>80% of marine debris is plastic</p>
+                            <p>100,000+ marine animals die yearly</p>
+                            <p>450 years for a bottle to decompose</p>
+                            <p>5g of microplastics consumed weekly</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-light text-gray-900 mb-8 tracking-tight">If We Act</h2>
+                        <div class="space-y-6 text-gray-600 leading-relaxed">
+                            <p>Reduce ocean plastic by 80% by 2040</p>
+                            <p>Restore ecosystems in decades</p>
+                            <p>Save $70 billion in cleanup costs</p>
+                            <p>Protect millions of species</p>
+                            <p>Sustainable future for generations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-12 text-center">
+                    <p class="text-xl font-light text-gray-900 mb-4">The time to act is now.</p>
+                    <p class="text-gray-600 leading-relaxed max-w-2xl mx-auto">
+                        Every piece of plastic we prevent from entering the ocean makes a difference.
+                        The future isn't written yet.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Take Action Page -->
+    <div id="action" class="page hidden">
+        <div class="min-h-screen bg-white py-20">
+            <div class="container mx-auto px-4 max-w-4xl">
+                <h1 class="text-5xl font-light text-gray-900 text-center mb-12 tracking-tight">Take Action</h1>
+                <p class="text-center text-gray-600 mb-20 leading-relaxed">
+                    Small actions create big waves.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-x-20 gap-y-12 mb-24">
+                    <div class="border-t border-gray-200 pt-6">
+                        <h3 class="text-lg font-light text-gray-900 mb-2">Refuse Single-Use</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Say no to plastic bags, straws, disposables</p>
+                    </div>
+                    <div class="border-t border-gray-200 pt-6">
+                        <h3 class="text-lg font-light text-gray-900 mb-2">Choose Reusables</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Use reusable bottles, bags, containers</p>
+                    </div>
+                    <div class="border-t border-gray-200 pt-6">
+                        <h3 class="text-lg font-light text-gray-900 mb-2">Support Cleanups</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Join or donate to cleanup initiatives</p>
+                    </div>
+                    <div class="border-t border-gray-200 pt-6">
+                        <h3 class="text-lg font-light text-gray-900 mb-2">Spread Awareness</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Share information about the crisis</p>
+                    </div>
+                    <div class="border-t border-gray-200 pt-6">
+                        <h3 class="text-lg font-light text-gray-900 mb-2">Recycle Properly</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Learn what can be recycled locally</p>
+                    </div>
+                    <div class="border-t border-gray-200 pt-6">
+                        <h3 class="text-lg font-light text-gray-900 mb-2">Support Policy</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">Advocate for plastic reduction laws</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 pt-12">
+                    <h2 class="text-2xl font-light text-gray-900 mb-8 text-center tracking-tight">Organizations</h2>
+                    <div class="grid md:grid-cols-2 gap-8 text-sm text-gray-600">
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-2">Ocean Conservancy</h3>
+                            <p>Leading ocean cleanup initiatives worldwide</p>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-2">The Ocean Cleanup</h3>
+                            <p>Developing technology to remove ocean plastic</p>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-2">Surfrider Foundation</h3>
+                            <p>Protecting oceans through activism</p>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-2">Plastic Pollution Coalition</h3>
+                            <p>Working toward plastic-free world</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page hidden">
+        <div class="min-h-screen bg-white py-20">
+            <div class="container mx-auto px-4 max-w-3xl">
+                <h1 class="text-5xl font-light text-gray-900 text-center mb-20 tracking-tight">About</h1>
+                
+                <div class="mb-16">
+                    <h2 class="text-2xl font-light text-gray-900 mb-6 tracking-tight">Mission</h2>
+                    <p class="text-gray-600 leading-relaxed mb-4">
+                        The Ocean Time Machine makes the abstract threat of ocean plastic pollution 
+                        tangible and urgent. By visualizing past, present, and potential futures, 
+                        we inspire action and change.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Built for the Hackabyte Fall Hackathon to address the growing crisis of ocean waste 
+                        through an engaging, interactive experience.
+                    </p>
+                </div>
+
+                <div class="mb-16 border-t border-gray-200 pt-12">
+                    <h2 class="text-2xl font-light text-gray-900 mb-8 tracking-tight">Learning Journey</h2>
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-3">Roadblock: Data Visualization</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Creating an intuitive time-slider representing decades of pollution data was challenging. 
+                                We experimented with multiple approaches before finding the balance between accuracy and engagement.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-3">New Skill: Interactive Visualizations</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Learned to create smooth, engaging animations and heatmap overlays 
+                                to make the ocean visualization feel responsive and informative.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-900 mb-3">Future: ML Integration</h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Planning to integrate machine learning for analyzing user-uploaded beach photos, 
+                                providing personalized pollution assessments connecting individual observations to the global crisis.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center border-t border-gray-200 pt-12">
+                    <h2 class="text-xl font-light text-gray-900 mb-6 tracking-tight">Built With</h2>
+                    <div class="flex flex-wrap justify-center gap-4 text-xs text-gray-600 tracking-wider">
+                        <span>HTML</span>
+                        <span>•</span>
+                        <span>CSS</span>
+                        <span>•</span>
+                        <span>JAVASCRIPT</span>
+                        <span>•</span>
+                        <span>TAILWIND</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-8 text-center">
+        <p class="text-xs text-gray-600 tracking-wider">OCEAN TIME MACHINE © 2024</p>
+        <p class="text-xs text-gray-500 mt-2">Built for Hackabyte Fall Hackathon</p>
+    </footer>
+
+    <script>
+        // Page Navigation
+        let currentPage = 'home';
+        
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(page).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-blue-600', 'font-medium');
+                link.classList.add('text-gray-600');
+            });
+            
+            event.target.classList.remove('text-gray-600');
+            event.target.classList.add('text-blue-600', 'font-medium');
+            
+            currentPage = page;
+            
+            if (page === 'timemachine') {
+                renderMap();
+            }
+        }
+        
+        // Time Machine Logic
+        let year = 2024;
+        let scenario = 'current';
+        
+        const oceanRegions = [
+            { name: 'North Pacific Ocean', x: 20, y: 30, baseIntensity: 0.95 },
+            { name: 'Central Pacific Ocean', x: 15, y: 50, baseIntensity: 0.7 },
+            { name: 'South Pacific Ocean', x: 25, y: 70, baseIntensity: 0.65 },
+            { name: 'North Atlantic Ocean', x: 45, y: 28, baseIntensity: 0.85 },
+            { name: 'Central Atlantic Ocean', x: 42, y: 48, baseIntensity: 0.7 },
+            { name: 'South Atlantic Ocean', x: 48, y: 72, baseIntensity: 0.6 },
+            { name: 'Indian Ocean', x: 68, y: 55, baseIntensity: 0.8 },
+            { name: 'Bay of Bengal', x: 72, y: 42, baseIntensity: 0.85 },
+            { name: 'Arctic Ocean', x: 50, y: 12, baseIntensity: 0.5 },
+            { name: 'Southern Ocean', x: 50, y: 85, baseIntensity: 0.55 },
+            { name: 'Mediterranean Sea', x: 52, y: 32, baseIntensity: 0.9 },
+            { name: 'Caribbean Sea', x: 38, y: 42, baseIntensity: 0.75 }
+        ];
+        
+        function getOceanState() {
+            const yearProgress = (year - 1950) / (2040 - 1950);
+            
+            if (scenario === 'current') {
+                const plasticAmount = Math.floor(yearProgress * 300);
+                const concentration = yearProgress * 100;
+                return { plasticAmount, concentration };
+            } else {
+                const plasticAmount = year > 2024 ? Math.floor(yearProgress * 150) : Math.floor(yearProgress * 300);
+                const concentration = year > 2024 ? Math.max(20, 100 - (year - 2024) * 3) : yearProgress * 100;
+                return { plasticAmount, concentration };
+            }
+        }
+        
+        function getRegionColor(baseIntensity) {
+            const state = getOceanState();
+            const intensity = (state.concentration / 100) * baseIntensity;
+            
+            if (intensity < 0.3) return { bg: 'rgb(191, 219, 254)', text: 'Low' };
+            if (intensity < 0.5) return { bg: 'rgb(253, 224, 71)', text: 'Medium' };
+            if (intensity < 0.7) return { bg: 'rgb(251, 146, 60)', text: 'High' };
+            return { bg: 'rgb(239, 68, 68)', text: 'Critical' };
+        }
+        
+        function renderMap() {
+            const container = document.getElementById('mapContainer');
+            const state = getOceanState();
+            
+            // Create SVG map
+            let html = `
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 2000 1000" preserveAspectRatio="xMidYMid meet">
+                    <rect width="2000" height="1000" fill="#B8D4E8"/>
+                    
+                    <!-- North America -->
+                    <path d="M 180 180 L 200 160 L 230 150 L 260 145 L 290 150 L 310 160 L 330 180 L 350 200 L 360 220 L 370 250 L 375 280 L 380 310 L 385 340 L 390 370 L 395 400 L 390 430 L 380 450 L 360 465 L 340 475 L 320 480 L 300 475 L 280 465 L 260 450 L 240 430 L 230 410 L 220 390 L 210 370 L 200 350 L 190 330 L 185 310 L 180 290 L 175 270 L 170 250 L 165 230 L 170 210 L 175 190 Z" fill="#E8E8E8" stroke="#999" stroke-width="1"/>
+                    
+                    <!-- South America -->
+                    <path d="M 360 520 L 380 510 L 400 515 L 415 530 L 425 550 L 430 580 L 435 610 L 438 640 L 440 670 L 438 700 L 432 730 L 422 755 L 408 775 L 390 785 L 370 790 L 350 785 L 335 770 L 325 750 L 320 725 L 318 700 L 320 675 L 325 650 L 330 625 L 335 600 L 340 575 L 345 550 L 352 530 Z" fill="#E8E8E8" stroke="#999" stroke-width="1"/>
+                    
+                    <!-- Europe -->
+                    <path d="M 950 200 L 980 190 L 1010 195 L 1030 205 L 1045 220 L 1050 240 L 1048 260 L 1040 275 L 1025 285 L 1005 290 L 985 288 L 970 280 L 958 265 L 952 245 L 950 225 Z" fill="#E8E8E8" stroke="#999" stroke-width="1"/>
+                    
+                    <!-- Africa -->
+                    <path d="M 970 350 L 1000 340 L 1030 345 L 1055 360 L 1075 385 L 1090 415 L 1100 450 L 1105 490 L 1105 530 L 1100 570 L 1090 605 L 1075 635 L 1055 660 L 1030 675 L 1005 680 L 980 675 L 960 660 L 945 635 L 935 605 L 930 570 L 928 530 L 930 490 L 938 450 L 950 415 L 962 385 L 970 365 Z" fill="#E8E8E8" stroke="#999" stroke-width="1"/>
+                    
+                    <!-- Asia -->
+                    <path d="M 1100 180 L 1150 170 L 1200 165 L 1250 168 L 1300 175 L 1350 185 L 1400 200 L 1440 220 L 1470 245 L 1490 275 L 1500 310 L 1495 345 L 1480 375 L 1455 395 L 1420 405 L 1380 410 L 1340 408 L 1300 400 L 1260 388 L 1225 370 L 1195 348 L 1170 322 L 1150 295 L 1135 265 L 1125 235 L 1118 205 L 1110 188 Z" fill="#E8E8E8" stroke="#999" stroke-width="1"/>
+                    
+                    <!-- India -->
+                    <path d="M 1350 420 L 1380 415 L 1405 425 L 1420 445 L 1425 475 L 1420 505 L 1405 530 L 1380 545 L 1355 540 L 1338 520 L 1332 490 L 1338 460 L 1345 440 Z" fill="#E8E8E8" stroke="#999" stroke-width="1"/>
+                    
+                    <!-- Australia -->
+                    <path d="M 1550 630 L 1600 625 L 1650 635 L 1690 655 L 1715 685 L 1720 720 L 1710 750 L 1685 770 L 1650 780 L 1610 778 L 1570 765 L 1540 745 L 1525 720 L 1520 690 L 1528 660 L 1540 640 Z" fill="#E8E8E8" stroke="#999" stroke-width="1"/>
+                    
+                    <!-- Antarctica -->
+                    <path d="M 100 900 L 1900 900 L 1900 980 L 100 980 Z" fill="#F5F5F5" stroke="#CCC" stroke-width="1"/>
+                </svg>
+            `;
+            
+            // Add pollution hotspots
+            oceanRegions.forEach(region => {
+                const colors = getRegionColor(region.baseIntensity);
+                const size = 120 + (state.concentration / 100) * 150;
+                
+                html += `
+                    <div class="absolute transition-all duration-700 ease-in-out" 
+                         style="left: ${region.x}%; top: ${region.y}%; transform: translate(-50%, -50%);">
+                        <div class="rounded-full opacity-30 blur-3xl transition-all duration-700" 
+                             style="width: ${size}px; height: ${size}px; background-color: ${colors.bg};"></div>
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full cursor-pointer hover:scale-150 transition-transform shadow-lg border-2"
+                             style="background-color: ${colors.bg};"
+                             title="${region.name} - ${colors.text}"></div>
+                    </div>
+                `;
+            });
+            
+            // Add legend
+            html += `
+                <div class="absolute bottom-4 right-4 bg-white border border-gray-300 px-4 py-3 text-xs">
+                    <div class="font-medium text-gray-900 mb-2 tracking-wide">CONCENTRATION</div>
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 bg-blue-200 rounded-full"></div>
+                            <span class="text-gray-600">Low</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 bg-yellow-300 rounded-full"></div>
+                            <span class="text-gray-600">Medium</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 bg-orange-400 rounded-full"></div>
+                            <span class="text-gray-600">High</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <span class="text-gray-600">Critical</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+            updateStats();
+        }
+        
+        function updateYear(value) {
+            year = parseInt(value);
+            document.getElementById('yearDisplay').textContent = year;
+            renderMap();
+        }
+        
+        function setScenario(newScenario) {
+            scenario = newScenario;
+            
+            const currentBtn = document.getElementById('currentBtn');
+            const actionBtn = document.getElementById('actionBtn');
+            
+            if (scenario === 'current') {
+                currentBtn.className = 'px-8 py-3 text-sm tracking-wide transition-all bg-gray-900 text-white';
+                actionBtn.className = 'px-8 py-3 text-sm tracking-wide transition-all bg-white text-gray-600 border border-gray-300 hover:border-gray-400';
+            } else {
+                currentBtn.className = 'px-8 py-3 text-sm tracking-wide transition-all bg-white text-gray-600 border border-gray-300 hover:border-gray-400';
+                actionBtn.className = 'px-8 py-3 text-sm tracking-wide transition-all bg-gray-900 text-white';
+            }
+            
+            renderMap();
+        }
+        
+        function updateStats() {
+            const state = getOceanState();
+            
+            document.getElementById('plasticAmount').textContent = state.plasticAmount + 'M';
+            document.getElementById('concentration').textContent = Math.round(state.concentration) + '%';
+            
+            const criticalCount = oceanRegions.filter(r => {
+                const colors = getRegionColor(r.baseIntensity);
+                return colors.text === 'Critical';
+            }).length;
+            document.getElementById('criticalZones').textContent = criticalCount;
+            
+            const affectedCountries = year > 2024 && scenario === 'action' 
+                ? '+' + Math.round((2040 - year) * 2)
+                : Math.round((state.concentration / 100) * 180);
+            document.getElementById('affectedCountries').textContent = affectedCountries;
+        }
+        
+        // Initialize
+        window.addEventListener('load', () => {
+            renderMap();
+        });
+    </script>
+</body>
+</html>
